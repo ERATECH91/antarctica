@@ -23,9 +23,16 @@ nav a{color:var(--soft);text-decoration:none;padding:9px 0}nav a:hover,nav a[ari
 .hero{--sea:84%;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;min-height:min(820px,100svh);padding-block:110px 56px;background:linear-gradient(#071019,#174561 var(--sea),var(--ice) var(--sea),var(--ice) calc(var(--sea) + 2px),#1d5273 calc(var(--sea) + 2px),var(--sky))}
 .hero p{font-size:20px;color:#dde8ef}.hero .small{font-size:15px}
 .scene{position:relative;z-index:1;display:flex;justify-content:center;align-items:center}
-.phone{width:min(250px,100%);border-radius:30px;border:7px solid #26323c;box-shadow:0 0 0 1px #60717e,0 24px 50px #0009}
-.scene .back{transform:rotate(7deg);margin-left:-28px;order:2;opacity:.93}
-.scene .front{position:relative;z-index:1;transform:rotate(-3deg);order:1}
+/* A phone: seven edges stacked behind the screen give it real thickness. move.js sets --rx, --ry, --mix and --shine. */
+.stand{width:min(250px,100%);perspective:1300px}
+.phone{--r:34px;position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--rx,4)*1deg)) rotateY(calc(var(--ry,-20)*1deg)) rotateZ(var(--rz,0deg))}
+.phone i{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(100deg,#8b9ba7,#3a4853 30%,#2a363f 70%,#76858f);transform:translateZ(-2px)}
+.phone i:nth-child(2){transform:translateZ(-4px)}.phone i:nth-child(3){transform:translateZ(-6px)}.phone i:nth-child(4){transform:translateZ(-8px)}.phone i:nth-child(5){transform:translateZ(-10px)}.phone i:nth-child(6){transform:translateZ(-12px)}
+.phone i:nth-child(7){transform:translateZ(-14px);box-shadow:0 26px 50px #000b}
+.screen{position:relative;overflow:hidden;border:7px solid #0a1015;border-radius:var(--r);box-shadow:0 0 0 1px #60717e}
+.screen img{width:100%}.next{position:absolute;inset:0;opacity:var(--mix,0)}
+.screen::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,#fff0 42%,#ffffff1f 50%,#fff0 58%);transform:translateX(calc(var(--shine,-1)*70%))}
+.scene .front{position:relative;z-index:1}.scene .back{margin-left:-34px}.scene .front .phone{--rz:-3deg}.scene .back .phone{--rz:5deg}
 .hero>.ice{position:absolute;width:210px;left:43%;top:var(--sea);transform:translateY(calc(-1*var(--dip)))}
 /* Google's badge carries its own empty edge, 13px at this size. */
 .stores{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
@@ -35,7 +42,7 @@ nav a{color:var(--soft);text-decoration:none;padding:9px 0}nav a:hover,nav a[ari
 .deep{background:var(--deep)}
 .parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
 .part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:24px;background:var(--panel);border-radius:24px;padding:32px 32px 0;overflow:hidden;height:380px}
-.part .phone{border-width:5px;border-radius:24px;box-shadow:0 12px 30px #0007}
+.part .phone{--r:26px}.part .screen{border-width:5px}
 .strip{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .strip img{border-radius:18px;margin-bottom:12px}.strip b,.strip span{display:block}.strip span{color:var(--soft);line-height:1.35}
 .button{display:inline-block;background:var(--ice);color:#08202e;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 24px;margin-top:16px}.button:hover{background:#fff}
@@ -55,10 +62,10 @@ footer{padding-block:36px 48px;background:#071019}footer p:first-child{display:f
 
 @media(max-width:860px){
 .hero{--sea:90%;grid-template-columns:minmax(0,1fr);padding-top:130px}
-.scene{padding-top:12px}.scene .phone{width:min(220px,52%)}.scene .back{margin-left:-60px}.hero>.ice{left:-46px;width:170px}
+.scene{padding-top:12px}.scene .stand{width:min(220px,52%)}.scene .back{margin-left:-40px}.hero>.ice{left:-46px;width:170px}
 .parts{grid-template-columns:minmax(0,1fr)}
 .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 .month{grid-template-columns:minmax(0,1fr)}.month img{width:100%;max-height:300px;object-fit:cover}
 }
-@media(max-width:460px){.part{height:auto;grid-template-columns:minmax(0,1fr);padding:26px 24px 0}.part .phone{justify-self:center;width:210px;margin-bottom:-190px}.hero p{font-size:18px}nav{gap:0 16px;font-size:15px}}
+@media(max-width:460px){.part{height:auto;grid-template-columns:minmax(0,1fr);padding:26px 24px 0}.part .stand{justify-self:center;width:210px;margin-bottom:-190px}.hero p{font-size:18px}nav{gap:0 16px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
