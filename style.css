@@ -1,0 +1,64 @@
+:root{color-scheme:dark;--sky:#0b1620;--panel:#13232f;--deep:#123a54;--ice:#9ed6eb;--ink:#f5f8fa;--soft:#c9d8e2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--ice)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ice);outline-offset:4px;border-radius:6px}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:25px}
+p{margin:14px 0 0;color:var(--soft);max-width:66ch}
+b{color:var(--ink)}
+.small{font-size:14px}.lead{font-size:20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--sky);padding:8px 14px}
+header,footer,.band,.hero{padding-inline:max(5vw,18px,calc((100vw - 1160px)/2))}
+
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding-block:16px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.mark{width:30px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{color:var(--soft);text-decoration:none;padding:9px 0}nav a:hover,nav a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+
+/* The sea starts at --sea; the iceberg's own waterline (--dip of its height) sits on it. */
+.hero{--sea:84%;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;min-height:min(820px,100svh);padding-block:110px 56px;background:linear-gradient(#071019,#174561 var(--sea),var(--ice) var(--sea),var(--ice) calc(var(--sea) + 2px),#1d5273 calc(var(--sea) + 2px),var(--sky))}
+.hero p{font-size:20px;color:#dde8ef}.hero .small{font-size:15px}
+.scene{position:relative;z-index:1;display:flex;justify-content:center;align-items:center}
+.phone{width:min(250px,100%);border-radius:30px;border:7px solid #26323c;box-shadow:0 0 0 1px #60717e,0 24px 50px #0009}
+.scene .back{transform:rotate(7deg);margin-left:-28px;order:2;opacity:.93}
+.scene .front{position:relative;z-index:1;transform:rotate(-3deg);order:1}
+.hero>.ice{position:absolute;width:210px;left:43%;top:var(--sea);transform:translateY(calc(-1*var(--dip)))}
+/* Google's badge carries its own empty edge, 13px at this size. */
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.stores a:first-child{margin-left:-13px}
+
+.band{padding-block:clamp(52px,7vw,92px)}
+.deep{background:var(--deep)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:24px;background:var(--panel);border-radius:24px;padding:32px 32px 0;overflow:hidden;height:380px}
+.part .phone{border-width:5px;border-radius:24px;box-shadow:0 12px 30px #0007}
+.strip{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.strip img{border-radius:18px;margin-bottom:12px}.strip b,.strip span{display:block}.strip span{color:var(--soft);line-height:1.35}
+.button{display:inline-block;background:var(--ice);color:#08202e;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 24px;margin-top:16px}.button:hover{background:#fff}
+.asked{margin-top:24px;border-top:1px solid #2b414f}
+details{border-bottom:1px solid #2b414f}
+summary{cursor:pointer;font-size:20px;font-weight:600;padding:18px 0}details p{margin:0 0 20px}
+.end{text-align:center;position:relative}.end p{margin-inline:auto}.end .stores{justify-content:center;margin-top:22px}
+.small-ice{width:92px;margin:0 auto 20px}
+
+article.band{padding-top:120px}
+article>h2{margin-top:52px}
+.wishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:22px 0 0}
+.wishes div{background:var(--panel);border-radius:16px;padding:16px 20px}dt{color:var(--soft)}dd{margin:2px 0 0;font-weight:700;font-size:19px}
+.month{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px 40px;align-items:center;margin-top:52px}
+.month img{border-radius:22px}.month h2{font-size:29px}.month.plain{grid-template-columns:minmax(0,1fr)}
+footer{padding-block:36px 48px;background:#071019}footer p:first-child{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:0}footer .small{max-width:92ch}
+
+@media(max-width:860px){
+.hero{--sea:90%;grid-template-columns:minmax(0,1fr);padding-top:130px}
+.scene{padding-top:12px}.scene .phone{width:min(220px,52%)}.scene .back{margin-left:-60px}.hero>.ice{left:-46px;width:170px}
+.parts{grid-template-columns:minmax(0,1fr)}
+.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.month{grid-template-columns:minmax(0,1fr)}.month img{width:100%;max-height:300px;object-fit:cover}
+}
+@media(max-width:460px){.part{height:auto;grid-template-columns:minmax(0,1fr);padding:26px 24px 0}.part .phone{justify-self:center;width:210px;margin-bottom:-190px}.hero p{font-size:18px}nav{gap:0 16px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
